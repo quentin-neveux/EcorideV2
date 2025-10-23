@@ -1,0 +1,550 @@
+/* ============================================================
+   EcoRide — V2 CSS Stylesheet
+   ============================================================ */
+
+/* ============================================================
+   1) VARIABLES GLOBALES
+   ============================================================ */
+:root {
+  --eco-primary:   #1b3f15;
+  --eco-secondary: #3f753f;
+  --eco-accent:    #ffc77e;
+  --eco-dark:      #0f240c;
+  --eco-light:     #f5f0e6;
+
+  --font-title: "Poppins", sans-serif;
+  --font-body:  "Roboto", sans-serif;
+}
+
+/* ============================================================
+   2) RESET & BASE
+   ============================================================ */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html, body { height: 100%; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--eco-dark);
+  background: var(--eco-light);
+  line-height: 1.6;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ============================================================
+   3) NAVBAR
+   ============================================================ */
+.navbar {
+  background: var(--eco-dark);
+  position: relative;
+  z-index: 10;
+}
+
+.navbar .navbar-brand,
+.navbar .nav-link {
+  color: #fff !important;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+  color: var(--eco-accent) !important;
+}
+
+/* ============================================================
+   4) LOGO TEXTE "EcoRide" — Header & Footer
+   ============================================================ */
+
+/* Header */
+.navbar-brand-link {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 1.8rem;
+  text-transform: capitalize;
+  background: linear-gradient(90deg, #ffb955 0%, #fff3e0 50%, #ffffff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 0.5px;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+.navbar-brand-link:hover {
+  transform: scale(1.05);
+  filter: brightness(1.15);
+}
+
+/* Footer */
+.footer-ecoride .footer-brand a {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 1.5rem;
+  text-transform: capitalize;
+  background: linear-gradient(90deg, #ffffff 0%, #ffe1b0 40%, #ff9e2b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+.footer-ecoride .footer-brand a:hover {
+  transform: scale(1.05);
+  filter: brightness(1.1);
+}
+
+/* ============================================================
+   5) SECTION HERO (ACCUEIL)
+   ============================================================ */
+.hero-home {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+  background: url('../images/hero-bg.jpg') center/cover no-repeat;
+  min-height: 60vh;
+  padding: 3rem 1rem 2rem;
+  overflow: visible;
+  z-index: 0;
+}
+
+/* Overlay — ne bloque pas les clics */
+.hero-home::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Contenu visible et interactif */
+.hero-home .container {
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+}
+
+/* Titres du hero */
+.hero-title {
+  font-family: var(--font-title);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: clamp(2.4rem, 4vw, 4rem);
+  margin-bottom: 0.6rem;
+  background: linear-gradient(90deg, #ffffff 0%, #ffd7a6 35%, #fa8a13 75%, #cc6a00 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero-tagline {
+  font-size: clamp(1.1rem, 2.2vw, 1.6rem);
+  font-weight: 600;
+  text-shadow: 0 3px 8px rgba(0, 0, 0, 0.7);
+  margin-bottom: 0.75rem;
+}
+
+/* ============================================================
+   6) BARRE DE RECHERCHE DANS LE HERO — version finale harmonieuse
+   ============================================================ */
+.eco-searchbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border-radius: 50px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
+  width: min(900px, 90%);
+  margin: 1rem auto 0;
+  padding: 0.5rem 0.6rem;
+  position: relative;
+  z-index: 3;
+  pointer-events: auto;
+  overflow: hidden; /* ✅ évite les débords du bouton ou des bordures */
+}
+
+/* Champs internes avec relief subtil */
+.eco-search-field {
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  background: #fff;
+  padding-inline: 18px;
+  transition: all 0.25s ease;
+}
+
+/* ✅ Ajout d’une séparation visible sur les deux premiers champs */
+.eco-search-field:nth-child(1),
+.eco-search-field:nth-child(2) {
+  border-right: 1.6px solid rgba(0, 0, 0, 0.12);
+}
+
+/* ✅ Pas de séparation après la date */
+.eco-search-field:nth-child(3) {
+  border-right: none;
+}
+
+/* Focus doux, halo vert clair */
+.eco-search-field:focus-within {
+  background: #fff;
+  box-shadow: inset 0 0 0 2px rgba(63, 117, 63, 0.25);
+  border-radius: 12px;
+  transform: translateY(-1px);
+}
+
+.eco-search-field i {
+  font-size: 1.1rem;
+  color: var(--eco-secondary);
+  margin-right: 8px;
+}
+
+/* Inputs */
+.eco-searchbar .form-control {
+  border: none;
+  background: transparent;
+  box-shadow: none !important;
+  color: #222;
+  font-size: 1rem;
+}
+.eco-searchbar .form-control::placeholder {
+  color: #777;
+}
+.eco-searchbar .form-control:focus {
+  outline: none;
+}
+
+/* Bouton principal EcoRide */
+.eco-searchbar button {
+  min-height: 52px;
+  border: none;
+  border-top-right-radius: 50px;
+  border-bottom-right-radius: 50px;
+  font-weight: 600;
+  padding: 0.6rem 1.8rem;
+  background: linear-gradient(135deg, var(--eco-primary), var(--eco-secondary));
+  color: #fff;
+  transition: transform 0.25s ease, background 0.3s ease, box-shadow 0.25s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Hover + Focus : effet de relief */
+.eco-searchbar button:hover,
+.eco-searchbar button:focus-visible {
+  background: linear-gradient(135deg, var(--eco-secondary), var(--eco-primary));
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+/* ================================
+   BARRE DE RECHERCHE RESPONSIVE
+   ================================ */
+@media (max-width: 992px) {
+  .eco-searchbar {
+    flex-wrap: wrap;              /* les éléments passent sur 2 lignes */
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1rem;
+  }
+
+  .eco-searchbar > div {
+    flex: 1 1 45%;                /* 2 champs par ligne environ */
+    min-width: 220px;
+  }
+
+  .eco-searchbar button {
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: 250px;
+  }
+}
+
+@media (max-width: 576px) {
+  .eco-searchbar > div {
+    flex: 1 1 100%;               /* un champ par ligne sur très petit écran */
+    text-align: left;
+  }
+
+  .eco-searchbar {
+    border-radius: 1rem;
+    padding: 1rem 1.25rem;
+  }
+
+  .eco-searchbar button {
+    margin-top: 0.5rem;
+    width: 100%;
+  }
+}
+
+
+/* ============================================================
+   7) SECTION VALEURS
+   ============================================================ */
+.values {
+  background: var(--eco-light);
+  padding: 3rem 0;
+  color: var(--eco-dark);
+}
+.values h2 {
+  font-family: var(--font-title);
+  color: var(--eco-secondary);
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.value-icon {
+  font-size: 2.2rem;
+  color: var(--eco-secondary);
+  margin-bottom: 0.6rem;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+.value-icon:hover {
+  color: var(--eco-accent);
+  transform: scale(1.08);
+}
+.values h5 {
+  font-family: var(--font-title);
+  margin-bottom: 0.45rem;
+}
+.values p {
+  opacity: 0.9;
+}
+
+/* ============================================================
+   8) FOOTER
+   ============================================================ */
+.footer-ecoride {
+  background: var(--eco-dark);
+  color: var(--eco-light);
+  padding: 1.5rem 0;
+  font-size: 0.9rem;
+}
+
+.footer-divider {
+  width: 80px;
+  height: 2px;
+  border: none;
+  background: var(--eco-accent);
+  margin: 0.8rem auto;
+  opacity: 0.9;
+}
+
+/* Icônes sociales dans le footer */
+.social-link {
+  color: var(--eco-light);
+  font-size: 1.4rem;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+.social-link:hover {
+  color: var(--eco-accent);
+  transform: translateY(-2px);
+}
+
+/* ============================================================
+   9) ICÔNES SOCIALES FLOTTANTES
+   ============================================================ */
+.social-float {
+  position: fixed;
+  top: 50%;
+  right: clamp(12px, 1.5vw, 24px);
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 3000;
+  pointer-events: none; /* ✅ ne bloque pas les clics du site */
+  animation: fadeInRight 1s ease-out both;
+}
+
+/* Chaque lien est interactif */
+.social-float .sf-link {
+  pointer-events: auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: rgba(15, 36, 12, 0.699);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  text-decoration: none;
+  transition: transform .2s ease, background-color .25s ease, color .25s ease;
+  backdrop-filter: saturate(130%) blur(2px);
+}
+
+.social-float .sf-link i {
+  font-size: 1.25rem;
+}
+
+.social-float .sf-link:hover {
+  background: var(--eco-accent);
+  color: var(--eco-dark);
+  transform: translateY(-1px) scale(1.06);
+}
+
+/* Animation d’apparition */
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+  }
+}
+
+/* Masquées sur mobile/tablette */
+@media (max-width: 992px) {
+  .social-float {
+    display: none;
+  }
+}
+
+/* ============================================================
+   10) BOUTONS ECORIDE — Styles Signature
+   ============================================================ */
+.btn-ecoride {
+  background: linear-gradient(135deg, var(--eco-secondary) 0%, var(--eco-primary) 100%);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 50px;
+  padding: 0.65rem 1.6rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+.btn-ecoride:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+  background: linear-gradient(135deg, var(--eco-primary) 0%, var(--eco-secondary) 100%);
+}
+
+/* Variante orange */
+.btn-ecoride-accent {
+  background: linear-gradient(135deg, #ffb955 0%, var(--eco-accent) 100%);
+  color: var(--eco-dark);
+  font-weight: 700;
+}
+.btn-ecoride-accent:hover {
+  background: linear-gradient(135deg, var(--eco-accent) 0%, #ffb955 100%);
+  transform: scale(1.05);
+}
+
+/* Variante outline */
+.btn-ecoride-outline {
+  border: 2px solid var(--eco-accent);
+  color: var(--eco-accent);
+  background: transparent;
+  font-weight: 600;
+}
+.btn-ecoride-outline:hover {
+  background: var(--eco-accent);
+  color: var(--eco-dark);
+}
+
+/* ============================================================
+   Barre de recherche — version mobile renforcée & aérée
+   ============================================================ */
+@media (max-width: 768px) {
+
+  .eco-searchbar {
+    border-radius: 24px;
+    background: #ffffff;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+    padding: 1.4rem 1.2rem 1.6rem;
+    width: 92%;
+    margin: 1.2rem auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem; /* ✅ plus d’air entre les champs */
+  }
+
+  .eco-search-field {
+    display: flex;
+    align-items: center;
+    background: #fdfdfd;
+    border-radius: 16px;
+    padding: 0.9rem 1rem;
+    border: 1px solid rgba(0, 0, 0, 0.07);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.06),
+                0 2px 6px rgba(0, 0, 0, 0.05);
+    transition: all 0.25s ease;
+  }
+
+  /* Focus visuel fort : halo vert et élévation */
+  .eco-search-field:focus-within {
+    border-color: rgba(63, 117, 63, 0.35);
+    box-shadow: 0 0 0 4px rgba(63, 117, 63, 0.15),
+                0 4px 12px rgba(0, 0, 0, 0.08);
+    background: #ffffff;
+    transform: translateY(-1px);
+  }
+
+  .eco-search-field i {
+    font-size: 1.15rem;
+    color: var(--eco-secondary);
+    margin-right: 0.8rem;
+    flex-shrink: 0;
+  }
+
+  .eco-searchbar .form-control {
+    border: none;
+    background: transparent;
+    box-shadow: none !important;
+    color: #333;
+    font-size: 1rem;
+  }
+
+  .eco-searchbar .form-control::placeholder {
+    color: #777;
+  }
+
+  .eco-searchbar button {
+    width: 100%;
+    border-radius: 14px;
+    margin-top: 0.4rem;
+    padding: 1rem 1.4rem;
+    background: linear-gradient(135deg, var(--eco-primary), var(--eco-secondary));
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.3px;
+    box-shadow: 0 4px 12px rgba(27, 63, 21, 0.3);
+    transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.25s ease;
+  }
+
+  .eco-searchbar button:hover,
+  .eco-searchbar button:active {
+    background: linear-gradient(135deg, var(--eco-secondary), var(--eco-primary));
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(27, 63, 21, 0.4);
+  }
+}
+
+/* ============================================================
+   PAGE RECHERCHE — spécificités visuelles
+   ============================================================ */
+.hero-recherche {
+  background: url('../images/hero-recherche.jpg') center/cover no-repeat;
+}
+
+.search-filters {
+  border-left: 4px solid var(--eco-primary);
+  border-radius: 16px;
+}
+
+.ride-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border-radius: 16px;
+}
+
+.ride-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+}
